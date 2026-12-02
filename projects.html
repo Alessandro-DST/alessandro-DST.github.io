@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects by Alessandro: robotics, autonomous navigation and self-hosted infrastructure.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Projects — Alessandro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <p><small><a href="index.html">Home</a> · <b>Projects</b></small></p>
+
+  <h1 id="top">Projects</h1>
+  <p><i>Things I've built, newest first.</i></p>
+
+  <ul>
+    <li><a href="#mosaico-hackathon">Mosaico hackathon — teaching a robot arm by demonstration</a></li>
+    <li><a href="#mission-yb42">Mosaico hackathon selection challenge — Mission YB-42</a></li>
+    <li><a href="#retail-it">Small-business IT — from group chat to self-hosted POS</a></li>
+    <li><a href="#thesis">Master's thesis — autonomous navigation in vineyards</a></li>
+  </ul>
+
+  <hr>
+
+  <h2 id="mosaico-hackathon">Mosaico hackathon — teaching a robot arm by demonstration</h2>
+  <p><small><i>28–29 November 2026</i></small></p>
+  <p>
+    Two days with team <i>Lost in Actuation</i> at the Mosaico
+    "Physical Education vol. 1" hackathon: teaching an SO-101 arm to stack cubes, push the
+    tower, and put three Christmas objects into a box. We trained one imitation-learning
+    policy (ACT, LeRobot) per step and chained them with an orchestrator that keeps every
+    model in GPU memory. We then corrected them by hand with two rounds of DAgger
+    (185 corrections), and finished with a voice-controlled demo.
+  </p>
+  <p>
+    Along the way: held-out loss showed the models stopped improving after 10–20k steps, so
+    we cut the overnight runs and spent the GPU time on a chunk-size sweep instead.
+    Re-planning every 25 actions instead of 100 halved the model error. Encoding recordings
+    to AV1 made uploads 30× smaller.
+  </p>
+  <p><small>Robotics · Imitation learning · LeRobot · Python</small></p>
+  <p>
+    <img src="img/mosaico-hackathon-rerun.jpg" width="400" alt="Rerun view during the Santa stage: front and wrist cameras above, joint observations and actions below.">
+  </p>
+  <p>
+    <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1/blob/main/HACKATHON.md" target="_blank" rel="noopener noreferrer">Full write-up</a> ·
+    <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1" target="_blank" rel="noopener noreferrer">Code</a>
+  </p>
+
+  <p><small><a href="#top">↑ back to top</a></small></p>
+
+  <h2 id="mission-yb42">Mosaico hackathon selection challenge — Mission YB-42</h2>
+  <p><small><i>November 2026</i></small></p>
+  <p>
+    A quadruped robot's 87-second ROS 2 recording, and an operator who swears nothing
+    happened. The task: ingest it into the Mosaico data platform and, with a single query,
+    find the moment the robot was in free fall. I matched IMU samples near zero acceleration
+    on <i>all three</i> axes (within 5σ of the sensor noise). A z-only check would also match
+    a tilted robot. That gave a 68 ms window at 42.012 s. The bonus: the odometry trace
+    spells MOSAICO, and the camera was facing a "DON'T PANIC" sign.
+  </p>
+  <p><small>ROS 2 · Data querying · Python · Docker</small></p>
+  <p>
+    <img src="img/mosaico-yb42-trajectory.png" width="100%" style="max-width: 600px" alt="Top-down odometry of the patrol: the path spells MOSAICO, with the free-fall point marked on the A.">
+  </p>
+  <p>
+    <a href="https://github.com/Alessandro-DST/mosaico-yb42" target="_blank" rel="noopener noreferrer">Solution and write-up</a>
+  </p>
+
+  <p><small><a href="#top">↑ back to top</a></small></p>
+
+  <h2 id="retail-it">Small-business IT — from group chat to self-hosted POS</h2>
+  <p><small><i>July 2025 – present</i></small></p>
+  <p>
+    A family retail business with two shops and a workshop. Sales were logged by posting
+    each one in a group chat and counted by hand at the end of the day, and the inventory
+    lived in Excel files. It worked for internal use, but it took time every day and the
+    numbers were hard to analyse. Over the past year I replaced it from the ground up with a
+    system I built and run myself.
+  </p>
+  <p>
+    <b>Stop-gap (Jul–Sep 2025):</b> while the final system was being developed, I wrote a
+    Telegram bot in Python that read the existing group chat. I set a predefined message
+    format for logging a sale, and the bot parsed those messages, tolerating typos, logged
+    each sale per shop, and sent the daily and monthly totals automatically.
+  </p>
+  <p>
+    <b>Final system (from Sep 2025):</b> an open-source point of sale (OSPOS) for sales and
+    stock, a MariaDB database and Metabase dashboards, all in Docker on a single mini PC.
+    Pi-hole handles DNS. Nothing is exposed to the internet: the firewall denies all inbound
+    traffic except the WireGuard VPN port, and the shop tablets and phones connect as VPN
+    clients. The host is hardened with a default-deny firewall, fail2ban and automatic
+    security updates.
+  </p>
+  <p>
+    <b>Result:</b> the end-of-day counting and the Excel stock sheets are gone. Sales and
+    inventory are recorded at the till, which frees up time for more important work. The data
+    now sits in one database, so metrics like sales per shop or over time come from a
+    dashboard instead of being added up by hand.
+  </p>
+  <p><small>Networking · Self-hosting · Security · Docker · Python</small></p>
+  <p><small>The diagram below shows the setup.</small></p>
+
+  <!-- Diagram: sanitized data only. Never put real IPs, hostnames, credentials or internal domains here. -->
+  <div style="overflow-x: auto">
+    <svg viewBox="0 0 900 720" width="100%" style="min-width:600px" font-family="sans-serif" role="img" aria-label="Network diagram: from the internet uplink through the firewall to a mini PC running a WireGuard VPN gateway and services, reached by VPN clients.">
+      <rect x="136" y="208" width="718" height="344" fill="#f4f4f4" stroke="#888" stroke-dasharray="6 4"/>
+      <text x="232" y="234" font-size="12" font-weight="bold" fill="#555">Mini PC</text>
+      <g stroke="#888" stroke-width="1.5">
+        <line x1="220" y1="50" x2="220" y2="150"/>
+        <line x1="220" y1="150" x2="220" y2="400"/>
+        <line x1="220" y1="400" x2="520" y2="300"/>
+        <line x1="220" y1="400" x2="520" y2="400"/>
+        <line x1="220" y1="400" x2="520" y2="500"/>
+        <line x1="220" y1="400" x2="380" y2="280"/>
+        <line x1="520" y1="300" x2="520" y2="400"/>
+        <line x1="520" y1="400" x2="520" y2="500"/>
+        <line x1="520" y1="500" x2="770" y2="500"/>
+        <line x1="110" y1="650" x2="220" y2="400"/>
+        <line x1="300" y1="650" x2="220" y2="400"/>
+        <line x1="490" y1="650" x2="220" y2="400"/>
+      </g>
+      <g font-size="11" fill="#555">
+        <text x="228" y="100">WAN</text>
+        <text x="228" y="275">VPN port only</text>
+        <text x="308" y="340">DNS</text>
+        <text x="268" y="525">VPN tunnel</text>
+      </g>
+      <g text-anchor="middle">
+        <g transform="translate(160,22)">
+          <title>Internet — Uplink</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Internet</text>
+          <text x="60" y="42" font-size="11" fill="#555">Uplink</text>
+        </g>
+        <g transform="translate(160,122)">
+          <title>Firewall — Firewall: Deny-all inbound, VPN-only</title>
+          <rect width="120" height="56" fill="#ffffcc" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Firewall</text>
+          <text x="60" y="42" font-size="11" fill="#555">Firewall</text>
+        </g>
+        <g transform="translate(160,372)">
+          <title>VPN Gateway — VPN gateway: WireGuard</title>
+          <rect width="120" height="56" fill="#ffffcc" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">VPN Gateway</text>
+          <text x="60" y="42" font-size="11" fill="#555">VPN gateway</text>
+        </g>
+        <g transform="translate(320,252)">
+          <title>Pi-hole — DNS server: Docker, Ad-blocking</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Pi-hole</text>
+          <text x="60" y="42" font-size="11" fill="#555">DNS server</text>
+        </g>
+        <g transform="translate(460,272)">
+          <title>OSPOS — Service: Docker</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">OSPOS</text>
+          <text x="60" y="42" font-size="11" fill="#555">Service</text>
+        </g>
+        <g transform="translate(460,372)">
+          <title>Metabase — Service: Docker</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Metabase</text>
+          <text x="60" y="42" font-size="11" fill="#555">Service</text>
+        </g>
+        <g transform="translate(460,472)">
+          <title>MariaDB — Database: Docker</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">MariaDB</text>
+          <text x="60" y="42" font-size="11" fill="#555">Database</text>
+        </g>
+        <g transform="translate(710,472)">
+          <title>Backup Pipeline — Service: Encrypted dumps</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Backup Pipeline</text>
+          <text x="60" y="42" font-size="11" fill="#555">Service</text>
+        </g>
+        <g transform="translate(50,622)">
+          <title>Laptop — Client device: WireGuard client</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Laptop</text>
+          <text x="60" y="42" font-size="11" fill="#555">Client device</text>
+        </g>
+        <g transform="translate(240,622)">
+          <title>Phone — Client device: WireGuard client</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Phone</text>
+          <text x="60" y="42" font-size="11" fill="#555">Client device</text>
+        </g>
+        <g transform="translate(430,622)">
+          <title>POS Tablets — Client device: WireGuard client</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">POS Tablets</text>
+          <text x="60" y="42" font-size="11" fill="#555">Client device</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <p><small><a href="#top">↑ back to top</a></small></p>
+
+  <h2 id="thesis">Master's thesis — autonomous navigation in vineyards</h2>
+  <p><small><i>August 2024 – April 2025 · PIC4SeR, Politecnico di Torino</i></small></p>
+  <p>
+    <i>Robust Autonomous Navigation in Vineyard for Complete Path Coverage.</i> The goal: a
+    ground robot drives down every row of a vineyard, detects the end of the row, and turns
+    into the next one until the whole field is covered. Vineyards make this hard: the rows
+    are narrow and uneven, the ground slopes, and the vegetation can block the view and
+    degrade the GPS signal. I developed two control algorithms in ROS 2 (C++) and compared
+    them in simulation on a Clearpath Jackal.
+  </p>
+  <ul>
+    <li><b>Baseline:</b> GPS waypoints mark the end of each row, in a fixed navigation frame.</li>
+    <li><b>Position-agnostic:</b> no GPS at all. The robot finds the end of the row from
+      its LiDAR alone, and re-anchors its navigation frame at each new row.</li>
+  </ul>
+  <p>
+    <b>Seeing the rows.</b> Both algorithms share a LiDAR pipeline I built for this. It
+    filters the scan down to the current row and splits the points into the two vine walls
+    with a Gaussian mixture model (Armadillo). It fits a line to each wall with least
+    squares (Boost), then smooths the lines with an exponential moving average over a
+    sliding window, which also rejects outliers. The averaged lines are fed to Nav2 as
+    obstacles, and they also drive the navigation goals. Inside a row, each goal keeps the
+    robot centred between the walls. At the end of a row, a series of goals along an arc
+    turns it into the next one.
+  </p>
+  <p>
+    <b>Control on behaviour trees.</b> Each algorithm's high-level logic is a behaviour
+    tree (BehaviorTree.CPP), built from a plugin of custom nodes I wrote: clustering, row
+    lines, goal updates, a Nav2 client and the GPS check. Navigation itself runs on a Nav2
+    behaviour tree with replanning. The tree structure keeps the control logic modular,
+    reacts to feedback while the robot moves, and is easy to debug and extend.
+  </p>
+  <p>
+    <b>Result:</b> I tested both algorithms in three scenarios: a normal start, a start
+    1 m off the centre of the row, and errors injected mid-run by taking over with a
+    joystick. The GPS-free algorithm completed <b>100%</b> of runs in all three, against
+    <b>75%</b> for the GPS baseline. It also stayed within <b>0.10–0.14 m</b> of the centre of
+    the row on average, against 0.4–0.5 m for the baseline. Both detected every row end
+    correctly, and both covered the field in under 5 minutes (71–87 m driven).
+  </p>
+  <p><small>Robotics · ROS 2 · C++ · Behaviour trees · Nav2 · LiDAR</small></p>
+  <p>
+    <video src="video/thesis-demo.mp4" poster="img/thesis-demo-poster.jpg" width="640" controls muted playsinline preload="none" style="max-width: 100%; height: auto;">
+      <a href="video/thesis-demo.mp4">Watch the demo video (MP4, 2.3 MB)</a>
+    </video>
+    <br><small>The position-agnostic algorithm in RViz: detected row lines in orange, end-of-row turn goals in green.</small>
+  </p>
+  <p>
+    <a href="https://github.com/Alessandro-DST/Robust-Autonomous-Navigation-in-Vineyard" target="_blank" rel="noopener noreferrer">Code and README</a>
+  </p>
+
+  <p><small><a href="#top">↑ back to top</a></small></p>
+
+  <hr>
+
+  <p><small>© 2026 Alessandro ·
+    <a href="https://github.com/Alessandro-DST" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/alessandro-di-stazio-8b4479274" target="_blank" rel="noopener noreferrer">LinkedIn</a></small></p>
+
+</body>
+</html>

@@ -1,6 +1,11 @@
 # alessandro-DST.github.io
 
-Personal portfolio. One hand-written `index.html`, no build step, no dependencies.
+Personal portfolio. Hand-written HTML, no build step, no dependencies:
+
+- `index.html`: home page (about + project previews)
+- `projects.html`: the project write-ups
+- `style.css`: the few shared styles
+- `img/`, `video/`: media
 
 ## Run locally
 
@@ -12,7 +17,7 @@ python3 -m http.server 8000   # http://localhost:8000
 
 ## Diagram
 
-The infrastructure diagram is a static inline SVG in `index.html`. Hovering a box shows
+The infrastructure diagram is a static inline SVG in `projects.html`. Hovering a box shows
 its details via the SVG `<title>` element (no JavaScript).
 
 > **⚠ Diagram data policy:** this is a public page in a public repo. Only sanitized,
