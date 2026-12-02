@@ -6,5 +6,8 @@ img { max-width: 100%; height: auto; }
 .carousel img { display: block; width: 100%; border: 1px solid #ccc; }
 .carousel b { display: block; margin-top: 0.4em; color: #00e; text-decoration: underline; }
 .carousel small { display: block; margin-top: 0.25em; }
-h4 { margin: 1em 0 0.25em; }
-h4 + ul { margin-top: 0; }
+.years { border-collapse: collapse; margin-bottom: 1em; }
+.years th { text-align: left; vertical-align: top; padding: 0.3em 1.5em 0.3em 0; }
+.years td { padding: 0.3em 0; }
+.years a { display: block; }
+.years a + a { margin-top: 0.3em; }
