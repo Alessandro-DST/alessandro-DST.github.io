@@ -8,6 +8,7 @@
   <title>Alessandro — Portfolio</title>
   <style>
     body { max-width: 42em; margin: 1em auto; padding: 0 1em; line-height: 1.4; }
+    img { max-width: 100%; height: auto; }
   </style>
 </head>
 <body>
@@ -41,6 +42,47 @@
   <hr>
 
   <h2>Projects</h2>
+
+  <h3>Mosaico hackathon — teaching a robot arm by demonstration</h3>
+  <p>
+    Two days (28–29 Nov 2026) with team <i>Lost in Actuation</i> at the Mosaico
+    "Physical Education vol. 1" hackathon: teaching an SO-101 arm to stack cubes, push the
+    tower, and put three Christmas objects into a box. We trained one imitation-learning
+    policy (ACT, LeRobot) per step and chained them with an orchestrator that keeps every
+    model in GPU memory. We then corrected them by hand with two rounds of DAgger
+    (185 corrections), and finished with a voice-controlled demo.
+  </p>
+  <p>
+    Along the way: held-out loss showed the models stopped improving after 10–20k steps, so
+    we cut the overnight runs and spent the GPU time on a chunk-size sweep instead.
+    Re-planning every 25 actions instead of 100 halved the model error. Encoding recordings
+    to AV1 made uploads 30× smaller.
+  </p>
+  <p><small>Robotics · Imitation learning · LeRobot · Python</small></p>
+  <p>
+    <img src="img/mosaico-hackathon-rerun.jpg" width="400" alt="Rerun view during the Santa stage: front and wrist cameras above, joint observations and actions below.">
+  </p>
+  <p>
+    <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1/blob/main/HACKATHON.md" target="_blank" rel="noopener noreferrer">Full write-up</a> ·
+    <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1" target="_blank" rel="noopener noreferrer">Code</a>
+  </p>
+
+  <h3>Mosaico hackathon selection challenge — Mission YB-42</h3>
+  <p>
+    A quadruped robot's 87-second ROS 2 recording, and an operator who swears nothing
+    happened. The task: ingest it into the Mosaico data platform and, with a single query,
+    find the moment the robot was in free fall. I matched IMU samples near zero acceleration
+    on <i>all three</i> axes (within 5σ of the sensor noise). A z-only check would also match
+    a tilted robot. That gave a 68 ms window at 42.012 s. The bonus: the odometry trace
+    spells MOSAICO, and the camera was facing a "DON'T PANIC" sign.
+  </p>
+  <p><small>ROS 2 · Data querying · Python · Docker</small></p>
+  <p>
+    <img src="img/mosaico-yb42-trajectory.png" width="100%" style="max-width: 600px" alt="Top-down odometry of the patrol: the path spells MOSAICO, with the free-fall point marked on the A.">
+  </p>
+  <p>
+    <a href="https://github.com/Alessandro-DST/mosaico-yb42" target="_blank" rel="noopener noreferrer">Solution and write-up</a>
+  </p>
 
   <h3>Bella Bri — IT infrastructure</h3>
   <p>
