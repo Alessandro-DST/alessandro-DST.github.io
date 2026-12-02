@@ -76,6 +76,15 @@ hr { clear: both; }
 @media print { .polaroid { display: none; } }
 @media (max-width: 480px) { .polaroid { margin-top: 1.2em; width: 64px; } .polaroid img { width: 64px; height: 64px; } .polaroid figcaption { font-size: 10px; } }
 
+.wip {
+  display: inline-block; margin: 1em 0; padding: 0.45em 1.6em;
+  font-family: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-weight: bold; letter-spacing: 0.15em; text-transform: uppercase; color: #000;
+  background: repeating-linear-gradient(-45deg, #ffd400 0 14px, #111 14px 28px);
+  border: 1px solid #000;
+}
+.wip span { display: inline-block; padding: 0.15em 0.7em; background: #ffd400; border: 1px solid #000; }
+
 /* Highlighter on hover */
 a:hover { background: #fff3a0; }
 :root[data-theme="dark"] a:hover { background: rgba(255, 220, 0, 0.18); }
