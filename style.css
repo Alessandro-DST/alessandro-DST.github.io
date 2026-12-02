@@ -10,5 +10,6 @@ img { max-width: 100%; height: auto; }
 .years tr + tr { border-top: 1px solid #ccc; }
 .years th { width: 1%; white-space: nowrap; text-align: left; vertical-align: top; padding: 0.4em 2em 0.4em 0; }
 .years td { padding: 0.4em 0; }
-.years a { display: block; }
-.years a + a { margin-top: 0.3em; }
+.years td div + div { margin-top: 0.3em; }
+.years small { color: #666; margin-left: 0.5em; }
+@media (max-width: 600px) { .years small { display: block; margin-left: 0; } }
