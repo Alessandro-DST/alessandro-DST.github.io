@@ -62,16 +62,16 @@ p.meta { margin: 0.6em 0; }
 .avatar { width: 56px; height: 56px; vertical-align: middle; margin-right: 0.3em; border: 1px solid var(--edge); background: #fff; }
 
 .polaroid {
-  float: right; margin: 1.6em 0.5em 0 1em; padding: 5px 5px 3px; text-align: center;
+  float: right; margin: 1.1em 0.5em 0 1em; padding: 5px 5px 3px; text-align: center;
   background: #fff; border: 1px solid var(--edge); box-shadow: 3px 3px 0 var(--edge); transform: rotate(3deg);
 }
-.polaroid img { display: block; width: 80px; height: 80px; }
-.polaroid figcaption { font: 10px ui-monospace, "DejaVu Sans Mono", monospace; color: #444; margin-top: 2px; line-height: 1.25; }
-.polaroid { width: 80px; }
+.polaroid img { display: block; width: 96px; height: 96px; }
+.polaroid figcaption { font: 11px ui-monospace, "DejaVu Sans Mono", monospace; color: #444; margin-top: 2px; line-height: 1.25; }
+.polaroid { width: 96px; }
 .polaroid img { max-width: none; }
 hr { clear: both; }
 @media print { .polaroid { display: none; } }
-@media (max-width: 480px) { .polaroid { margin-top: 1.2em; width: 54px; } .polaroid img { width: 54px; height: 54px; } .polaroid figcaption { font-size: 8px; } }
+@media (max-width: 480px) { .polaroid { margin-top: 1.2em; width: 64px; } .polaroid img { width: 64px; height: 64px; } .polaroid figcaption { font-size: 8px; } }
 
 /* Highlighter on hover */
 a:hover { background: #fff3a0; }
