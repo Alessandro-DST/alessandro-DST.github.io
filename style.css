@@ -74,7 +74,7 @@ hr { clear: both; }
 .polaroid-sm img { width: 80px; height: 80px; }
 .polaroid-sm figcaption { font-size: 10px; }
 @media print { .polaroid { display: none; } }
-@media (max-width: 480px) { .polaroid { margin-top: 1.2em; width: 64px; } .polaroid img { width: 64px; height: 64px; } .polaroid figcaption { font-size: 8px; } }
+@media (max-width: 480px) { .polaroid { margin-top: 1.2em; width: 64px; } .polaroid img { width: 64px; height: 64px; } .polaroid figcaption { font-size: 10px; } }
 
 /* Highlighter on hover */
 a:hover { background: #fff3a0; }
