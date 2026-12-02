@@ -47,5 +47,7 @@ img { max-width: 100%; height: auto; }
 .media { display: block; width: 100%; max-width: 640px; height: auto; margin-bottom: 0.3em; }
 .plist { list-style: none; padding: 0; }
 .plist li { display: flex; gap: 1em; align-items: flex-start; margin-bottom: 0.9em; }
-.plist img { width: 128px; height: 80px; border: 1px solid var(--edge); flex: none; }
+.plist li > a:first-child { flex: none; }
+.plist img { display: block; width: 128px; height: 80px; max-width: none; object-fit: cover; border: 1px solid var(--edge); }
+@media (max-width: 480px) { .plist img { width: 96px; height: 60px; } }
 .diagram svg { background: #fff; }
