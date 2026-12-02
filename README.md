@@ -4,6 +4,7 @@ Personal portfolio. Hand-written HTML, no build step, no dependencies:
 
 - `index.html`: home page (about + project previews)
 - `projects.html`: the project write-ups
+- `activities.html`: events and programmes (PoliTALK, I3P Startup Academy)
 - `style.css`: the few shared styles
 - `theme.js`: the light/dark toggle (optional: without JavaScript the site follows the system theme)
 - `img/`, `video/`: media
