@@ -61,10 +61,10 @@
         <b>Mission YB-42</b>
         <small>Finding a robot's free fall in a ROS 2 log with a single Mosaico query.</small>
       </a>
-      <a href="#bella-bri">
-        <img src="img/thumb-bellabri.jpg" width="320" height="200" alt="">
-        <b>Bella Bri infrastructure</b>
-        <small>A small business's self-hosted network: VPN-only access, POS and analytics.</small>
+      <a href="#retail-it">
+        <img src="img/thumb-retail-it.jpg" width="320" height="200" alt="">
+        <b>Small-business IT</b>
+        <small>From a sales group chat and Excel to a self-hosted POS with dashboards.</small>
       </a>
     </div>
     <p><small>Scroll sideways for more or click a card to jump to the project.</small></p>
@@ -117,12 +117,37 @@
 
   <p><small><a href="#projects">↑ back to projects</a></small></p>
 
-  <h3 id="bella-bri">Bella Bri — IT infrastructure</h3>
+  <h3 id="retail-it">Small-business IT — from group chat to self-hosted POS</h3>
   <p>
-    Over the course of the last year I built from the ground up a small-business network for the family business: services, segmentation and remote access.
-    Hover a box for details.
+    A family retail business with two shops and a workshop. Sales were logged by posting
+    each one in a group chat and counted by hand at the end of the day, and the inventory
+    lived in Excel files. It worked for internal use, but it took time every day and the
+    numbers were hard to analyse. Over the past year I replaced it from the ground up with a
+    system I built and run myself.
   </p>
-  <p><small>Networking · Self-hosting · Security</small></p>
+  <p>
+    <b>Stop-gap (Jul–Sep 2025):</b> while the final system was being developed, I wrote a
+    Telegram bot in Python that read the existing group chat. It parsed free-text sale
+    messages, including typos like "satispei" or "cassh", split them into card and cash per
+    shop, and sent the daily and monthly totals automatically. Nobody had to change how they
+    worked.
+  </p>
+  <p>
+    <b>Final system (from Sep 2025):</b> an open-source point of sale (OSPOS) for sales and
+    stock, a MariaDB database and Metabase dashboards, all in Docker on a single mini PC.
+    Pi-hole handles DNS. Nothing is exposed to the internet: the firewall denies all inbound
+    traffic except the WireGuard VPN port, and the shop tablets and phones connect as VPN
+    clients. The host is hardened with a default-deny firewall, fail2ban and automatic
+    security updates.
+  </p>
+  <p>
+    <b>Result:</b> the end-of-day counting and the Excel stock sheets are gone. Sales and
+    inventory are recorded at the till, which frees up time for more important work. The data
+    now sits in one database, so metrics like sales per shop or over time come from a
+    dashboard instead of being added up by hand.
+  </p>
+  <p><small>Networking · Self-hosting · Security · Docker · Python</small></p>
+  <p><small>The diagram below shows the setup. Hover a box for details.</small></p>
 
   <!-- Diagram: sanitized data only. Never put real IPs, hostnames, credentials or internal domains here. -->
   <div style="overflow-x: auto">
