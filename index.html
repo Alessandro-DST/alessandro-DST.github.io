@@ -68,6 +68,12 @@
         <small><i>Jul 2025 – present</i></small>
         <small>From a sales group chat and Excel to a self-hosted POS with dashboards.</small>
       </a>
+      <a href="#thesis">
+        <!-- THESIS_THUMB -->
+        <b>Master's thesis</b>
+        <small><i>Aug 2024 – Apr 2025</i></small>
+        <small>Autonomous vineyard navigation in ROS 2: GPS-based vs LiDAR-only, on behaviour trees.</small>
+      </a>
     </div>
     <p><small>Scroll sideways for more or click a card to jump to the project.</small></p>
   </nav>
@@ -151,7 +157,7 @@
     dashboard instead of being added up by hand.
   </p>
   <p><small>Networking · Self-hosting · Security · Docker · Python</small></p>
-  <p><small>The diagram below shows the setup. On a computer, hover a box for details; on a phone, swipe sideways to see it all.</small></p>
+  <p><small>The diagram below shows the setup.</small></p>
 
   <!-- Diagram: sanitized data only. Never put real IPs, hostnames, credentials or internal domains here. -->
   <div style="overflow-x: auto">
@@ -248,6 +254,38 @@
       </g>
     </svg>
   </div>
+
+  <p><small><a href="#projects">↑ back to projects</a></small></p>
+
+  <h3 id="thesis">Master's thesis — autonomous navigation in vineyards</h3>
+  <p><small><i>August 2024 – April 2025</i></small></p>
+  <p>
+    <i>Robust Autonomous Navigation in Vineyard for Complete Path Coverage.</i> The goal: a
+    ground robot drives down every row of a vineyard, detects the end of the row, and turns
+    into the next one until the whole field is covered. I developed two control algorithms
+    for it in ROS 2 (C++) and evaluated them in simulation on a Clearpath Jackal.
+  </p>
+  <p>
+    <b>Baseline:</b> the traditional approach. GPS localises the robot, and GPS waypoints mark
+    the start and end of each row.
+  </p>
+  <p>
+    <b>Position-agnostic:</b> no GPS at all. The robot uses its LiDAR to detect the edges of
+    the row, plan its path inside it, recognise the end of the row from a moving average of
+    the detected lines, and steer into the next row.
+  </p>
+  <p>
+    Both algorithms fuse LiDAR, IMU and wheel odometry to estimate the robot's position and
+    heading and to avoid obstacles. Both are built on <b>behaviour trees</b>
+    (BehaviorTree.CPP): a tree of actions and conditions that keeps the control logic
+    modular, reacts to feedback while the robot moves, and is easy to debug and extend. The
+    rest of the stack builds on ROS 2 Humble and Nav2.
+  </p>
+  <p><small>Robotics · ROS 2 · C++ · Behaviour trees · LiDAR</small></p>
+  <!-- THESIS_IMAGE -->
+  <p>
+    <a href="https://github.com/Alessandro-DST/Robust-Autonomous-Navigation-in-Vineyard" target="_blank" rel="noopener noreferrer">Code and README</a>
+  </p>
 
   <p><small><a href="#projects">↑ back to projects</a></small></p>
 
