@@ -1,4 +1,13 @@
-body { max-width: 42em; margin: 1em auto; padding: 0 1em; line-height: 1.4; }
+html {
+  background-color: #f7fafd;
+  background-image: linear-gradient(#dbe6f3 1px, transparent 1px), linear-gradient(90deg, #dbe6f3 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+body {
+  max-width: 42em; margin: 0 auto; padding: 1em 2em; min-height: calc(100vh - 2em);
+  line-height: 1.4; background: #fff; border-left: 1px solid #000; border-right: 1px solid #000;
+}
+@media (max-width: 700px) { body { border: none; padding: 0.5em 1em; } }
 img { max-width: 100%; height: auto; }
 .years { border-collapse: collapse; width: 100%; margin-bottom: 1em; }
 .years tr + tr { border-top: 1px solid #ccc; }
