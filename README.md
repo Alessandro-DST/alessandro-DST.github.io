@@ -7,6 +7,7 @@ Personal portfolio. Hand-written HTML, no build step, no dependencies:
 - `activities.html`: events and programmes (PoliTALK, I3P Startup Academy)
 - `style.css`: the few shared styles
 - `theme.js`: the light/dark toggle (optional: without JavaScript the site follows the system theme)
+- `404.html`: shown by GitHub Pages for missing pages (uses root-relative links: `/style.css`)
 - `img/`, `video/`: media
 
 ## Run locally
@@ -30,3 +31,7 @@ its details via the SVG `<title>` element (no JavaScript).
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which uploads the repo root as-is.
 One-time setup: **Settings → Pages → Source: GitHub Actions**.
+
+## Updating
+
+When you change content, update the "Last updated" line in the footer of each page.
