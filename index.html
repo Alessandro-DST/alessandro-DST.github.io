@@ -7,10 +7,14 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Alessandro — Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 
-  <p><small><b>Home</b> · <a href="projects.html">Projects</a></small></p>
+  <div class="topbar">
+    <small><b>Home</b> · <a href="projects.html">Projects</a></small>
+    <button type="button" id="theme-toggle" class="theme-toggle" hidden>☾ Dark</button>
+  </div>
 
   <h1>Alessandro</h1>
   <p><b>Software &amp; Robotics Engineer</b> · Turin, Italy</p>
@@ -72,5 +76,6 @@
     <a href="https://github.com/Alessandro-DST" target="_blank" rel="noopener noreferrer">GitHub</a> ·
     <a href="https://www.linkedin.com/in/alessandro-di-stazio-8b4479274" target="_blank" rel="noopener noreferrer">LinkedIn</a></small></p>
 
+  <script src="theme.js"></script>
 </body>
 </html>

@@ -1,21 +1,51 @@
+/* Colours: light by default, dark when the system asks for it or the visitor picks it. */
+:root {
+  --bg: #fff; --fg: #000; --muted: #666; --rule: #ccc; --edge: #000;
+  --link: #00e; --visited: #551a8b;
+  --grid-bg: #f7fafd; --grid-line: #dbe6f3;
+}
+:root[data-theme="dark"] {
+  --bg: #16191d; --fg: #e4e4e4; --muted: #9a9a9a; --rule: #3a3f45; --edge: #5a6068;
+  --link: #8ab4f8; --visited: #c4a3f5;
+  --grid-bg: #0e1116; --grid-line: #1b2430;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16191d; --fg: #e4e4e4; --muted: #9a9a9a; --rule: #3a3f45; --edge: #5a6068;
+    --link: #8ab4f8; --visited: #c4a3f5;
+    --grid-bg: #0e1116; --grid-line: #1b2430;
+    color-scheme: dark;
+  }
+}
+
 html {
-  background-color: #f7fafd;
-  background-image: linear-gradient(#dbe6f3 1px, transparent 1px), linear-gradient(90deg, #dbe6f3 1px, transparent 1px);
+  background-color: var(--grid-bg);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 body {
   max-width: 42em; margin: 0 auto; padding: 1em 2em; min-height: calc(100vh - 2em);
-  line-height: 1.4; background: #fff; border-left: 1px solid #000; border-right: 1px solid #000;
+  line-height: 1.4; background: var(--bg); color: var(--fg);
+  border-left: 1px solid var(--edge); border-right: 1px solid var(--edge);
 }
 @media (max-width: 700px) { body { border: none; padding: 0.5em 1em; } }
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+hr { border: 0; border-top: 1px solid var(--muted); }
 img { max-width: 100%; height: auto; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; margin: 1em 0; }
+.theme-toggle { font: inherit; font-size: small; color: var(--fg); background: var(--bg); border: 1px solid var(--edge); padding: 0.1em 0.6em; cursor: pointer; }
+
 .years { border-collapse: collapse; width: 100%; margin-bottom: 1em; }
-.years tr + tr { border-top: 1px solid #ccc; }
+.years tr + tr { border-top: 1px solid var(--rule); }
 .years th { width: 1%; white-space: nowrap; text-align: left; vertical-align: top; padding: 0.4em 2em 0.4em 0; }
 .years td { padding: 0.4em 0; }
 .years td div + div { margin-top: 0.4em; }
-.years small { display: block; color: #666; }
+.years small { display: block; color: var(--muted); }
 .media { display: block; width: 100%; max-width: 640px; height: auto; margin-bottom: 0.3em; }
 .plist { list-style: none; padding: 0; }
 .plist li { display: flex; gap: 1em; align-items: flex-start; margin-bottom: 0.9em; }
-.plist img { width: 128px; height: 80px; border: 1px solid #000; flex: none; }
+.plist img { width: 128px; height: 80px; border: 1px solid var(--edge); flex: none; }
+.diagram svg { background: #fff; }

@@ -7,10 +7,14 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Projects — Alessandro</title>
   <link rel="stylesheet" href="style.css">
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
 
-  <p><small><a href="index.html">Home</a> · <b>Projects</b></small></p>
+  <div class="topbar">
+    <small><a href="index.html">Home</a> · <b>Projects</b></small>
+    <button type="button" id="theme-toggle" class="theme-toggle" hidden>☾ Dark</button>
+  </div>
 
   <h1 id="top">Projects</h1>
   <p><i>Things I've built, newest first.</i></p>
@@ -140,7 +144,7 @@
   </p>
   <p><small>Networking · Self-hosting · Security · Docker · Python</small></p>
   <!-- Diagram: sanitized data only. Never put real IPs, hostnames, credentials or internal domains here. -->
-  <div class="media" style="overflow-x: auto">
+  <div class="media diagram" style="overflow-x: auto">
     <svg viewBox="0 0 900 720" width="100%" style="min-width:600px" font-family="sans-serif" role="img" aria-label="Network diagram: from the internet uplink through the firewall to a mini PC running a WireGuard VPN gateway and services, reached by VPN clients.">
       <rect x="136" y="208" width="718" height="344" fill="#f4f4f4" stroke="#888" stroke-dasharray="6 4"/>
       <text x="232" y="234" font-size="12" font-weight="bold" fill="#555">Mini PC</text>
@@ -299,5 +303,6 @@
     <a href="https://github.com/Alessandro-DST" target="_blank" rel="noopener noreferrer">GitHub</a> ·
     <a href="https://www.linkedin.com/in/alessandro-di-stazio-8b4479274" target="_blank" rel="noopener noreferrer">LinkedIn</a></small></p>
 
+  <script src="theme.js"></script>
 </body>
 </html>
