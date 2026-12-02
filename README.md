@@ -1,31 +1,25 @@
 # alessandro-DST.github.io
 
-Personal portfolio site built with [Astro](https://astro.build) and Tailwind CSS. Fully static output, deployed to GitHub Pages.
+Personal portfolio. One hand-written `index.html`, no build step, no dependencies.
 
 ## Run locally
 
-```sh
-npm install
-npm run dev      # http://localhost:4321
-```
-
-## Build
+Open `index.html` in a browser, or serve the folder:
 
 ```sh
-npm run build    # static site in dist/
-npm run preview  # serve the production build locally
+python3 -m http.server 8000   # http://localhost:8000
 ```
 
-## Structure
+## Diagram
 
-- `src/pages/index.astro` — the single page
-- `src/components/` — page sections (Header, About, Projects, Footer)
-- `src/components/diagram/` — self-contained interactive infrastructure diagram. Edit `data.ts` to change nodes, edges and popup content — no code changes needed.
+The infrastructure diagram is a static inline SVG in `index.html`. Hovering a box shows
+its details via the SVG `<title>` element (no JavaScript).
 
-> **⚠ Diagram data policy:** `src/components/diagram/data.ts` is published on a public website in a public repo. Only sanitized, generic data belongs there — never real IP addresses, hostnames, credentials or internal domain names.
+> **⚠ Diagram data policy:** this is a public page in a public repo. Only sanitized,
+> generic data belongs in the diagram — never real IP addresses, hostnames, credentials
+> or internal domain names.
 
 ## Deployment (GitHub Pages)
 
-- Deploys via GitHub Actions on push to `main`. Add the workflow file at `.github/workflows/deploy.yml` (not included in this scaffold).
-- One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
-- `astro.config.mjs` sets `site: 'https://alessandro-DST.github.io'`. This is a user site served from the domain root, so no `base` path is configured.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which uploads the repo root as-is.
+One-time setup: **Settings → Pages → Source: GitHub Actions**.

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal portfolio of Alessandro.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Alessandro — Portfolio</title>
+  <style>
+    body { max-width: 42em; margin: 1em auto; padding: 0 1em; line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+  <h1>Alessandro</h1>
+  <p><i>From electronics to embedded to infra, I build because I enjoy the process.</i></p>
+
+  <hr>
+
+  <h2>About</h2>
+  <p>
+    I'm a <b>software and robotics engineer</b> based in Turin, currently working as an
+    EGSE Engineer at <b>Thales Alenia Space</b> on the
+    <a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/Argonaut_Europe_s_lunar_lander_programme" target="_blank" rel="noopener noreferrer">Argonaut lunar lander</a>.
+  </p>
+  <p>
+    My background spans <i>Electronics</i>, <i>Embedded Systems</i>, <i>Autonomous Navigation</i>
+    and <i>Infrastructure</i>. From designing and hand-building PCBs for
+    <a href="https://politocean.polito.it/" target="_blank" rel="noopener noreferrer">underwater ROVs</a>,
+    to a <b>ROS2</b> navigation stack built for my Master's thesis (C++ and Python), to a
+    self-hosted homelab running Docker, WireGuard and a family business's POS and analytics
+    systems. I like understanding a problem end to end rather than owning a slice of it,
+    which is why I keep building things!
+  </p>
+  <p>
+    Right now I'm looking for a role where I can spend more time <i>writing and shipping
+    software</i> and less time writing specs about it: ideally in <b>Robotics</b>,
+    <b>DevOps</b> or <b>Backend Engineering</b>.
+  </p>
+
+  <hr>
+
+  <h2>Projects</h2>
+
+  <h3>Bella Bri — IT infrastructure</h3>
+  <p>
+    A map of a small-business network: services, segmentation and remote access.
+    Hover a box for details.
+  </p>
+  <p><small>Networking · Self-hosting · Security</small></p>
+
+  <!-- Diagram: sanitized data only. Never put real IPs, hostnames, credentials or internal domains here. -->
+  <div style="overflow-x: auto">
+    <svg viewBox="0 0 900 720" width="100%" style="min-width:600px" font-family="sans-serif" role="img" aria-label="Network diagram: from the internet uplink through the firewall to a VPS running a WireGuard VPN gateway and services, reached by VPN clients.">
+      <rect x="136" y="208" width="718" height="344" fill="#f4f4f4" stroke="#888" stroke-dasharray="6 4"/>
+      <text x="150" y="234" font-size="12" font-weight="bold" fill="#555">VPS</text>
+      <g stroke="#888" stroke-width="1.5">
+        <line x1="220" y1="50" x2="220" y2="150"/>
+        <line x1="220" y1="150" x2="220" y2="400"/>
+        <line x1="220" y1="400" x2="520" y2="300"/>
+        <line x1="220" y1="400" x2="520" y2="400"/>
+        <line x1="220" y1="400" x2="520" y2="500"/>
+        <line x1="220" y1="400" x2="380" y2="280"/>
+        <line x1="520" y1="300" x2="520" y2="400"/>
+        <line x1="520" y1="400" x2="520" y2="500"/>
+        <line x1="520" y1="500" x2="770" y2="500"/>
+        <line x1="110" y1="650" x2="220" y2="400"/>
+        <line x1="300" y1="650" x2="220" y2="400"/>
+        <line x1="490" y1="650" x2="220" y2="400"/>
+      </g>
+      <g font-size="11" fill="#555">
+        <text x="228" y="100">WAN</text>
+        <text x="228" y="275">VPN port only</text>
+        <text x="308" y="340">DNS</text>
+        <text x="268" y="525">VPN tunnel</text>
+      </g>
+      <g text-anchor="middle">
+        <g transform="translate(160,22)">
+          <title>Internet — Uplink</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Internet</text>
+          <text x="60" y="42" font-size="11" fill="#555">Uplink</text>
+        </g>
+        <g transform="translate(160,122)">
+          <title>Firewall — Firewall: Deny-all inbound, VPN-only</title>
+          <rect width="120" height="56" fill="#ffffcc" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Firewall</text>
+          <text x="60" y="42" font-size="11" fill="#555">Firewall</text>
+        </g>
+        <g transform="translate(160,372)">
+          <title>VPN Gateway — VPN gateway: WireGuard</title>
+          <rect width="120" height="56" fill="#ffffcc" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">VPN Gateway</text>
+          <text x="60" y="42" font-size="11" fill="#555">VPN gateway</text>
+        </g>
+        <g transform="translate(320,252)">
+          <title>Pi-hole — DNS server: Docker, Ad-blocking</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Pi-hole</text>
+          <text x="60" y="42" font-size="11" fill="#555">DNS server</text>
+        </g>
+        <g transform="translate(460,272)">
+          <title>OSPOS — Service: Docker</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">OSPOS</text>
+          <text x="60" y="42" font-size="11" fill="#555">Service</text>
+        </g>
+        <g transform="translate(460,372)">
+          <title>Metabase — Service: Docker</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Metabase</text>
+          <text x="60" y="42" font-size="11" fill="#555">Service</text>
+        </g>
+        <g transform="translate(460,472)">
+          <title>MariaDB — Database: Docker</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">MariaDB</text>
+          <text x="60" y="42" font-size="11" fill="#555">Database</text>
+        </g>
+        <g transform="translate(710,472)">
+          <title>Backup Pipeline — Service: Encrypted dumps</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Backup Pipeline</text>
+          <text x="60" y="42" font-size="11" fill="#555">Service</text>
+        </g>
+        <g transform="translate(50,622)">
+          <title>Laptop — Client device: WireGuard client</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Laptop</text>
+          <text x="60" y="42" font-size="11" fill="#555">Client device</text>
+        </g>
+        <g transform="translate(240,622)">
+          <title>Phone — Client device: WireGuard client</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">Phone</text>
+          <text x="60" y="42" font-size="11" fill="#555">Client device</text>
+        </g>
+        <g transform="translate(430,622)">
+          <title>POS Tablets — Client device: WireGuard client</title>
+          <rect width="120" height="56" fill="#fff" stroke="#000"/>
+          <text x="60" y="24" font-size="13" font-weight="bold">POS Tablets</text>
+          <text x="60" y="42" font-size="11" fill="#555">Client device</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <hr>
+
+  <p><small>© 2026 Alessandro · <a href="https://github.com/alessandro-DST">GitHub</a></small></p>
+
+</body>
+</html>
