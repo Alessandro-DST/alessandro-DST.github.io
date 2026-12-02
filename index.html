@@ -9,6 +9,12 @@
   <style>
     body { max-width: 42em; margin: 1em auto; padding: 0 1em; line-height: 1.4; }
     img { max-width: 100%; height: auto; }
+    .carousel { display: flex; gap: 1em; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5em; }
+    .carousel a { flex: 0 0 13em; scroll-snap-align: start; border: 1px solid #999; padding: 0.5em; color: inherit; text-decoration: none; }
+    .carousel a:hover, .carousel a:focus { border-color: #00e; background: #f4f4ff; }
+    .carousel img { display: block; width: 100%; border: 1px solid #ccc; }
+    .carousel b { display: block; margin-top: 0.4em; color: #00e; text-decoration: underline; }
+    .carousel small { display: block; margin-top: 0.25em; }
   </style>
 </head>
 <body>
@@ -41,9 +47,30 @@
 
   <hr>
 
-  <h2>Projects</h2>
+  <h2 id="projects">Projects</h2>
 
-  <h3>Mosaico hackathon — teaching a robot arm by demonstration</h3>
+  <nav aria-label="Projects">
+    <div class="carousel">
+      <a href="#mosaico-hackathon">
+        <img src="img/thumb-hackathon.jpg" width="320" height="200" alt="">
+        <b>Mosaico hackathon</b>
+        <small>Teaching an SO-101 arm by demonstration: ACT policies, DAgger, voice demo.</small>
+      </a>
+      <a href="#mission-yb42">
+        <img src="img/thumb-yb42.jpg" width="320" height="200" alt="">
+        <b>Mission YB-42</b>
+        <small>Finding a robot's free fall in a ROS 2 log with a single Mosaico query.</small>
+      </a>
+      <a href="#bella-bri">
+        <img src="img/thumb-bellabri.jpg" width="320" height="200" alt="">
+        <b>Bella Bri infrastructure</b>
+        <small>A small business's self-hosted network: VPN-only access, POS and analytics.</small>
+      </a>
+    </div>
+    <p><small>Scroll sideways for more · click a card to jump to the project.</small></p>
+  </nav>
+
+  <h3 id="mosaico-hackathon">Mosaico hackathon — teaching a robot arm by demonstration</h3>
   <p>
     Two days (28–29 Nov 2026) with team <i>Lost in Actuation</i> at the Mosaico
     "Physical Education vol. 1" hackathon: teaching an SO-101 arm to stack cubes, push the
@@ -67,7 +94,10 @@
     <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1" target="_blank" rel="noopener noreferrer">Code</a>
   </p>
 
-  <h3>Mosaico hackathon selection challenge — Mission YB-42</h3>
+
+  <p><small><a href="#projects">↑ back to projects</a></small></p>
+
+  <h3 id="mission-yb42">Mosaico hackathon selection challenge — Mission YB-42</h3>
   <p>
     A quadruped robot's 87-second ROS 2 recording, and an operator who swears nothing
     happened. The task: ingest it into the Mosaico data platform and, with a single query,
@@ -84,7 +114,10 @@
     <a href="https://github.com/Alessandro-DST/mosaico-yb42" target="_blank" rel="noopener noreferrer">Solution and write-up</a>
   </p>
 
-  <h3>Bella Bri — IT infrastructure</h3>
+
+  <p><small><a href="#projects">↑ back to projects</a></small></p>
+
+  <h3 id="bella-bri">Bella Bri — IT infrastructure</h3>
   <p>
     A map of a small-business network: services, segmentation and remote access.
     Hover a box for details.
@@ -186,6 +219,8 @@
       </g>
     </svg>
   </div>
+
+  <p><small><a href="#projects">↑ back to projects</a></small></p>
 
   <hr>
 
