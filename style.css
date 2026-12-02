@@ -10,6 +10,7 @@ img { max-width: 100%; height: auto; }
 .years tr + tr { border-top: 1px solid #ccc; }
 .years th { width: 1%; white-space: nowrap; text-align: left; vertical-align: top; padding: 0.4em 2em 0.4em 0; }
 .years td { padding: 0.4em 0; }
+.years td div { display: grid; grid-template-columns: 13em 1fr; align-items: baseline; }
 .years td div + div { margin-top: 0.3em; }
-.years small { color: #666; margin-left: 0.5em; }
-@media (max-width: 600px) { .years small { display: block; margin-left: 0; } }
+.years small { color: #666; }
+@media (max-width: 600px) { .years td div { display: block; } .years small { display: block; } }
