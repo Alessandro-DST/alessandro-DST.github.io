@@ -12,3 +12,4 @@ img { max-width: 100%; height: auto; }
 .years td { padding: 0.4em 0; }
 .years td div + div { margin-top: 0.4em; }
 .years small { display: block; color: #666; }
+.media { display: block; width: 100%; max-width: 640px; height: auto; margin-bottom: 0.3em; }

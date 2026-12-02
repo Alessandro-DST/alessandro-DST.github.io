@@ -38,49 +38,74 @@
   <h2 id="mosaico-hackathon">Mosaico hackathon — teaching a robot arm by demonstration</h2>
   <p><small><i>28–29 November 2026</i></small></p>
   <p>
-    Two days with team <i>Lost in Actuation</i> at the Mosaico
-    "Physical Education vol. 1" hackathon: teaching an SO-101 arm to stack cubes, push the
-    tower, and put three Christmas objects into a box. We trained one imitation-learning
-    policy (ACT, LeRobot) per step and chained them with an orchestrator that keeps every
-    model in GPU memory. We then corrected them by hand with two rounds of DAgger
-    (185 corrections), and finished with a voice-controlled demo.
+    Two days with team <i>Lost in Actuation</i> at the Mosaico "Physical Education vol. 1"
+    hackathon: teach an SO-101 robot arm, by demonstration, to stack cubes, push the tower,
+    and put three Christmas objects into a box.
   </p>
   <p>
-    Along the way: held-out loss showed the models stopped improving after 10–20k steps, so
-    we cut the overnight runs and spent the GPU time on a chunk-size sweep instead.
-    Re-planning every 25 actions instead of 100 halved the model error. Encoding recordings
-    to AV1 made uploads 30× smaller.
+    <b>My role:</b> I led the team, and the work was split evenly between us. We wrote most
+    of the code with Claude to iterate fast, and spent our own time where it mattered:
+    recording demonstrations, testing the models on the real arm and deciding what to try
+    next.
+  </p>
+  <p>
+    <b>Approach:</b> one imitation-learning policy (ACT, LeRobot) per step, chained by an
+    orchestrator that keeps every model in GPU memory. Then two rounds of DAgger, where we
+    took over with the leader arm whenever a policy failed and recorded 185 corrections.
+    Held-out loss stopped improving after 10–20k steps, so we cut the overnight runs and spent the GPU time on a chunk-size sweep instead.
+  </p>
+  <p>
+    <b>Result:</b> pushing the tower worked well after one round of corrections, and the
+    second round lowered held-out loss on every stage (first cube pick-up: .318 → .264).
+    Re-planning every 25 actions instead of 100 halved the model error, and encoding
+    recordings to AV1 made uploads 30× smaller. We finished with a voice-controlled demo
+    that runs the stage policies one after another.
   </p>
   <p><small>Robotics · Imitation learning · LeRobot · Python</small></p>
   <p>
-    <img src="img/mosaico-hackathon-rerun.jpg" width="400" alt="Rerun view during the Santa stage: front and wrist cameras above, joint observations and actions below.">
+    <img class="media" src="img/mosaico-hackathon-cameras.jpg" width="640" alt="Front and wrist camera views as the arm picks up the Santa figure.">
+    <small>The policy's two inputs during the Santa stage: front camera (left) and wrist camera (right).</small>
   </p>
   <p>
-    <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1/blob/main/HACKATHON.md" target="_blank" rel="noopener noreferrer">Full write-up</a> ·
+    <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1/blob/main/HACKATHON.md" target="_blank" rel="noopener noreferrer">Write-up</a> ·
     <a href="https://github.com/Alessandro-DST/hackathon-physical-education-vol1" target="_blank" rel="noopener noreferrer">Code</a>
   </p>
 
   <p><small><a href="#top">↑ back to top</a></small></p>
 
+  <hr>
+
   <h2 id="mission-yb42">Mosaico hackathon selection challenge — Mission YB-42</h2>
   <p><small><i>November 2026</i></small></p>
   <p>
-    A quadruped robot's 87-second ROS 2 recording, and an operator who swears nothing
-    happened. The task: ingest it into the Mosaico data platform and, with a single query,
-    find the moment the robot was in free fall. I matched IMU samples near zero acceleration
-    on <i>all three</i> axes (within 5σ of the sensor noise). A z-only check would also match
-    a tilted robot. That gave a 68 ms window at 42.012 s. The bonus: the odometry trace
-    spells MOSAICO, and the camera was facing a "DON'T PANIC" sign.
+    The entry challenge for the hackathon: an 87-second ROS 2 recording of a quadruped
+    robot's night patrol, and an operator who swears nothing happened. The task was to
+    ingest it into the Mosaico data platform and, with a single query, find the moment the
+    robot was in free fall.
+  </p>
+  <p>
+    <b>Approach:</b> I matched IMU samples with near-zero acceleration on <i>all three</i>
+    axes, within 5σ of the sensor noise, then grouped the matches into time windows. A
+    z-only check would also match a robot that is simply tilted, because gravity then shows
+    up on another axis.
+  </p>
+  <p>
+    <b>Result:</b> a single 68 ms free-fall window, starting 42.012 s into the recording.
+    The bonus questions: the odometry trace spells MOSAICO, and at that moment the camera
+    was facing a "DON'T PANIC" sign.
   </p>
   <p><small>ROS 2 · Data querying · Python · Docker</small></p>
   <p>
-    <img src="img/mosaico-yb42-trajectory.png" width="100%" style="max-width: 600px" alt="Top-down odometry of the patrol: the path spells MOSAICO, with the free-fall point marked on the A.">
+    <img class="media" src="img/mosaico-yb42-trajectory.png" width="640" alt="Top-down odometry of the patrol: the path spells MOSAICO, with the free-fall point marked on the A.">
+    <small>Top-down odometry of the patrol. The red cross marks the free fall.</small>
   </p>
   <p>
-    <a href="https://github.com/Alessandro-DST/mosaico-yb42" target="_blank" rel="noopener noreferrer">Solution and write-up</a>
+    <a href="https://github.com/Alessandro-DST/mosaico-yb42" target="_blank" rel="noopener noreferrer">Write-up and code</a>
   </p>
 
   <p><small><a href="#top">↑ back to top</a></small></p>
+
+  <hr>
 
   <h2 id="retail-it">Small-business IT — from group chat to self-hosted POS</h2>
   <p><small><i>July 2025 – present</i></small></p>
@@ -112,10 +137,8 @@
     dashboard instead of being added up by hand.
   </p>
   <p><small>Networking · Self-hosting · Security · Docker · Python</small></p>
-  <p><small>The diagram below shows the setup.</small></p>
-
   <!-- Diagram: sanitized data only. Never put real IPs, hostnames, credentials or internal domains here. -->
-  <div style="overflow-x: auto">
+  <div class="media" style="overflow-x: auto">
     <svg viewBox="0 0 900 720" width="100%" style="min-width:600px" font-family="sans-serif" role="img" aria-label="Network diagram: from the internet uplink through the firewall to a mini PC running a WireGuard VPN gateway and services, reached by VPN clients.">
       <rect x="136" y="208" width="718" height="344" fill="#f4f4f4" stroke="#888" stroke-dasharray="6 4"/>
       <text x="232" y="234" font-size="12" font-weight="bold" fill="#555">Mini PC</text>
@@ -209,8 +232,11 @@
       </g>
     </svg>
   </div>
+  <p><small>The network setup. On a computer, hover a box for details.</small></p>
 
   <p><small><a href="#top">↑ back to top</a></small></p>
+
+  <hr>
 
   <h2 id="thesis">Master's thesis — autonomous navigation in vineyards</h2>
   <p><small><i>August 2024 – April 2025 · PIC4SeR, Politecnico di Torino</i></small></p>
@@ -254,13 +280,13 @@
   </p>
   <p><small>Robotics · ROS 2 · C++ · Behaviour trees · Nav2 · LiDAR</small></p>
   <p>
-    <video src="video/thesis-demo.mp4" poster="img/thesis-demo-poster.jpg" width="640" controls muted playsinline preload="none" style="max-width: 100%; height: auto;">
+    <video class="media" src="video/thesis-demo.mp4" poster="img/thesis-demo-poster.jpg" width="640" controls muted playsinline preload="none">
       <a href="video/thesis-demo.mp4">Watch the demo video (MP4, 2.3 MB)</a>
     </video>
-    <br><small>The position-agnostic algorithm in RViz: detected row lines in orange, end-of-row turn goals in green.</small>
+    <small>The position-agnostic algorithm in RViz: detected row lines in orange, end-of-row turn goals in green.</small>
   </p>
   <p>
-    <a href="https://github.com/Alessandro-DST/Robust-Autonomous-Navigation-in-Vineyard" target="_blank" rel="noopener noreferrer">Code and README</a>
+    <a href="https://github.com/Alessandro-DST/Robust-Autonomous-Navigation-in-Vineyard" target="_blank" rel="noopener noreferrer">Code</a>
   </p>
 
   <p><small><a href="#top">↑ back to top</a></small></p>
