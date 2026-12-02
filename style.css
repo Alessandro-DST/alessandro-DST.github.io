@@ -7,7 +7,8 @@ img { max-width: 100%; height: auto; }
 .carousel b { display: block; margin-top: 0.4em; color: #00e; text-decoration: underline; }
 .carousel small { display: block; margin-top: 0.25em; }
 .years { border-collapse: collapse; margin-bottom: 1em; }
-.years th { text-align: left; vertical-align: top; padding: 0.3em 1.5em 0.3em 0; }
+.years th { position: relative; text-align: left; vertical-align: top; padding: 0.3em 4em 0.3em 0; }
+.years th::after { content: ""; position: absolute; left: 2.6em; right: 0.4em; top: 1.05em; border-top: 2px dotted #888; }
 .years td { padding: 0.3em 0; }
 .years a { display: block; }
 .years a + a { margin-top: 0.3em; }
