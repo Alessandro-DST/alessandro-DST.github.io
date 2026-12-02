@@ -134,7 +134,7 @@
     A family retail business with two shops and a workshop. Sales were logged by posting
     each one in a group chat and counted by hand at the end of the day, and the inventory
     lived in Excel files. It worked for internal use, but it took time every day and the
-    numbers were hard to analyse. Over the past year I replaced it from the ground up with a
+    numbers were hard to analyse. Since mid-2025 I have replaced it from the ground up with a
     system I built and run myself.
   </p>
   <p>
@@ -148,8 +148,7 @@
     stock, a MariaDB database and Metabase dashboards, all in Docker on a single mini PC.
     Pi-hole handles DNS. Nothing is exposed to the internet: the firewall denies all inbound
     traffic except the WireGuard VPN port, and the shop tablets and phones connect as VPN
-    clients. The host is hardened with a default-deny firewall, fail2ban and automatic
-    security updates.
+    clients. The host itself also runs fail2ban and automatic security updates.
   </p>
   <p>
     <b>Result:</b> the end-of-day counting and the Excel stock sheets are gone. Sales and
