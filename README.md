@@ -36,3 +36,18 @@ One-time setup: **Settings → Pages → Source: GitHub Actions**.
 ## Updating
 
 When you change content, update the "Last updated" line in the footer of each page.
+
+## Writing a blog post
+
+Posts are written in Markdown and turned into plain HTML pages with
+[pandoc](https://pandoc.org) (`sudo apt install pandoc`). Nothing runs on GitHub: you
+commit the generated `.html` like any other page.
+
+1. Copy `blog/_new-post.md` to `blog/<short-name>.md` (the name becomes the address,
+   e.g. `blog/plain-html.md` → `/blog/plain-html.html`) and fill in the header at the top.
+2. Write the post. Images go in `img/blog/` and are referenced as `../img/blog/<file>`.
+3. Run `./blog/build.sh <short-name>` (or `./blog/build.sh` to rebuild every post).
+   It writes `blog/<short-name>.html` and prints the line to add to the list on `blog.html`.
+4. Paste that line into `blog.html` (newest first), open the page locally to check it, push.
+
+The page layout lives in `blog/.templates/` (hidden folders are not published).

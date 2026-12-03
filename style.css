@@ -103,3 +103,14 @@ a:hover { background: #fff3a0; }
   h2 { break-after: avoid; }
   img { break-inside: avoid; }
 }
+
+/* Blog posts (generated from Markdown by blog/build.sh) */
+.post figure { margin: 1.2em 0; }
+.post figure img { display: block; width: 100%; max-width: 640px; height: auto; }
+.post figcaption {
+  font-family: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.78em; color: var(--muted); margin-top: 0.3em;
+}
+.post pre { overflow-x: auto; padding: 0.7em 0.9em; border: 1px solid var(--rule); background: var(--grid-bg); line-height: 1.35; }
+.post code { font-family: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 0.9em; }
+.post blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--rule); color: var(--muted); }
