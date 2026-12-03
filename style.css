@@ -104,7 +104,9 @@ a:hover { background: #fff3a0; }
   img { break-inside: avoid; }
 }
 
-/* Blog posts (generated from Markdown by blog/build.sh) */
+/* Blog list and posts (posts are generated from Markdown by blog/build.sh) */
+.posts { list-style: none; padding: 0; }
+.posts li { margin-bottom: 0.9em; }
 .post figure { margin: 1.2em 0; }
 .post figure img { display: block; width: 100%; max-width: 640px; height: auto; }
 .post figcaption {
